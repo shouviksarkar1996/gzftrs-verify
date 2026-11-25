@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Certificate Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal and quiet; an official record that answers one question, is it genuine
+   IDEA: the certificate's own navy side panel and guilloche seal, reissued as a verification slip
+   PICTURE: the rosette seal, large, with the verdict mark at its centre
+   COLOUR and TYPE: certificate navy, paper and gold; Cormorant Garamond for names, Inter for labels
+   LAYOUT: one centred column; navy seal band, verdict, record rows, manual check, small print */
+:root{color-scheme:light;--bg:#f3eee3;--paper:#fbf8f0;--ink:#14263a;--muted:#55616d;--line:#e2d9c6;--navy:#12243a;--gold:#94712a;--goldlt:#d3af67;--ok:#14684a;--okbg:#e2f1e8;--bad:#a3312a;--badbg:#f8e5e2;--warn:#7a5a12;--warnbg:#f6edd5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1520;--paper:#13202f;--ink:#eef0ec;--muted:#a6b1ba;--line:#26374a;--gold:#d3af67;--ok:#74d6ab;--okbg:#123528;--bad:#f2a097;--badbg:#3b1c19;--warn:#e9c77a;--warnbg:#3a2f14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1520;--paper:#13202f;--ink:#eef0ec;--muted:#a6b1ba;--line:#26374a;--gold:#d3af67;--ok:#74d6ab;--okbg:#123528;--bad:#f2a097;--badbg:#3b1c19;--warn:#e9c77a;--warnbg:#3a2f14}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:clamp(0px,3vw,28px) 0 40px}
+.slip{background:var(--paper);border:1px solid var(--line);overflow:hidden}
+@media(min-width:600px){.slip{border-radius:4px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(18,36,58,.45)}}
+.seal{background:var(--navy);color:#f6f2e9;position:relative;padding:22px 20px 26px;text-align:center}
+.seal .who{font-size:13px;color:var(--goldlt);margin:0 0 6px}
+.fig{position:relative;width:min(240px,62vw);aspect-ratio:1;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.mark{position:absolute;inset:0;display:grid;place-items:center}
+.mark svg{position:static;width:34%;height:34%}
+.result{padding:24px 24px 18px;border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+h1{font:600 clamp(30px,8vw,40px)/1.08 "Cormorant Garamond",Georgia,serif;margin:14px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+.lede{margin:0;color:var(--muted)}
+dl{margin:0;padding:4px 24px 8px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+dt{font-size:13px;color:var(--muted);margin-bottom:2px}
+dd{margin:0;overflow-wrap:anywhere}
+.serif{font:600 20px/1.25 "Cormorant Garamond",Georgia,serif}
+.small{font-size:13px;color:var(--muted)}
+.id{font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.check{padding:18px 24px 6px;border-top:1px solid var(--line)}
+.check summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.check form{display:grid;gap:10px;padding:4px 0 14px}
+label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+input{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px;text-transform:uppercase}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border:0;border-radius:4px;background:var(--navy);color:#f6f2e9;cursor:pointer}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fine{padding:14px 24px 22px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.fine p{margin:0 0 8px}.fine p:last-child{margin:0}
+.fine a{color:var(--gold)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){#ros{animation:turn 90s linear infinite;transform-origin:50% 50%}@keyframes turn{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<main>
+<div class="slip">
+  <div class="seal">
+    <p class="who">Certificate verification · Shouvik Sarkar</p>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="-100 -100 200 200"><g id="ros" fill="none" stroke="#d3af67" stroke-opacity=".55" stroke-width=".35"></g>
+        <circle r="62" fill="#12243a" stroke="#d3af67" stroke-width="1"/><circle r="40" fill="none" stroke="#d3af67" stroke-width=".45"/></svg>
+      <div class="mark">
+        <svg id="m-ok" hidden viewBox="0 0 40 40"><path d="M9 21l7.5 7.5L31 13" fill="none" stroke="#d3af67" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg id="m-bad" hidden viewBox="0 0 40 40"><path d="M12 12l16 16M28 12L12 28" fill="none" stroke="#f2a097" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <svg id="m-wait" viewBox="0 0 40 40"><circle cx="20" cy="20" r="3" fill="#d3af67"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="ok" hidden>
+    <div class="result">
+      <span class="pill ok" id="ok-pill">Verified authentic</span>
+      <h1 id="name"></h1>
+      <p class="lede" id="ok-lede">This certificate is genuine. It was issued and signed by Shouvik Sarkar, and the name, date and ID on it match the issuer&rsquo;s record.</p>
+    </div>
+    <dl>
+      <div class="row"><dt>Awarded for</dt><dd>Voluntarily taking part in a doctoral research study in psychology and completing the full questionnaire with care</dd></div>
+      <div class="row"><dt>Attested by</dt><dd><span class="serif">Shouvik Sarkar</span><div class="small">Ph.D. Scholar in Psychology<br>School of Arts, Humanities and Social Sciences<br>REVA University, Bengaluru</div></dd></div>
+      <div class="row"><dt>Date of issue</dt><dd id="date"></dd></div>
+      <div class="row"><dt>Certificate ID</dt><dd class="id" id="cid"></dd></div>
+    </dl>
+  </section>
+
+  <section id="revoked" hidden>
+    <div class="result">
+      <span class="pill bad">Withdrawn</span>
+      <h1>This certificate has been withdrawn</h1>
+      <p class="lede">It was genuinely issued but is no longer valid. Please contact the researcher with any questions.</p>
+    </div>
+    <dl><div class="row"><dt>Certificate ID</dt><dd class="id" id="rid"></dd></div></dl>
+  </section>
+
+  <section id="bad" hidden>
+    <div class="result">
+      <span class="pill bad">Not verified</span>
+      <h1>This certificate could not be verified</h1>
+      <p class="lede">No certificate matches this code. The QR code may be damaged or the details may have been changed. Try entering the ID and verification code printed under the QR code, or contact the researcher.</p>
+    </div>
+  </section>
+
+  <section id="empty" hidden>
+    <div class="result">
+      <h1>Scan a certificate to check it</h1>
+      <p class="lede">Scan the QR code printed on the certificate, or enter its certificate ID and verification code below.</p>
+    </div>
+  </section>
+
+  <details class="check" id="manual">
+    <summary>Check a certificate by hand</summary>
+    <form id="form" autocomplete="off">
+      <label>Certificate ID<input id="in-id" placeholder="GZ-XXXXXXXX" spellcheck="false"></label>
+      <label>Verification code<input id="in-code" placeholder="XXXX XXXX XXXX" spellcheck="false"></label>
+      <button type="submit">Check</button>
+    </form>
+  </details>
+
+  <div class="fine">
+    <p>This page confirms research participation only. It shows none of the participant&rsquo;s study responses, and it is not a degree, a qualification or a certificate issued by the University.</p>
+    <p>No readable list of participants is kept here: each record opens only with the code from its own certificate.</p>
+    <p>Questions: <a href="mailto:shouviksarkarofficial@gmail.com">shouviksarkarofficial@gmail.com</a></p>
+  </div>
+</div>
+</main>
+<script id="records" type="application/json">[{"x":"8280a3aa22a13214f2e3468887bea5eb","c":"9d0abb5053fcee4afa4b6f753a3abba74306ff7f0618bc6956316024f1f8ec13bbfef4719b483add0e01f7b56472171c6e61e6a2cc92a3b81b5a8b80af","m":"fb818b97655038d7dc82013f"},{"x":"c83a9628254b85767cfa1b68bef32ae4","c":"adb656636c720eada55683fcef19c9f9fa43b77e2ef303d9b9be8e254bad4cae4122d8cd91dee6d5569b393253801984d5f6fa3ed4e0c90aa3bd8c51813b79debf9a6569fc1d76","m":"9c6316194f92e04b63d35686"},{"x":"f90f13daa0b640b93eedcc8c74070e97","c":"0069c8d274ca049b2f8d0128bb872e3e2b83553657be3dd1d83c5b9e7cf853fb367792cd7bc17cc2aabb1b400fd242764e7926f21d235932cd2a74c40e720fa69e83","m":"55086a05805a1b4ece99b589"},{"x":"9adfa1eeb3ba6537d1e9c655396a000f","c":"952c6bd3037214d062ed6833df3e9beb50237bd187a6c2428d404efaee44e2facf317dfbb1187f6282e8a62f01299fa682aedece0c009837b44ed249","m":"b3ca08bd62b1711f5fd86efa"},{"x":"97aa558b4bed613ef2aa95acb0e1d272","c":"a3e80bd4f30369b8a61f6804469ff23026d68237481dc05ade542b4649694616f27375df4caf8353aa7b2925e49c0556921f6c3aaf27067634e3adda0e77d9c6e44667","m":"db105ddcb95570795fb6e56f"},{"x":"4850f93a79fa04f475847e7f2e4c8c28","c":"3d5b976d42d496ed3e05e5b8d1e89de883ac9ff110ba347335cdf381a7ccd51166250a5abcbd509d09c908181f1e675f89a442c99efa38bc3f54","m":"c91acb043bd83e0cccb9f3ee"},{"x":"cba9dcabc6a108d18df654a67b9d1737","c":"c6dee3a86c9a5cdfa578b46a066adf6d754f259d4ed489c286b5f5a3c70d5167db9ad6473e977e6d61c32e50285eea6ad360a8128cff2167316c4119c0","m":"5a4dc4f3475422b48d59e072"},{"x":"fa678daaca15b8bdd5ec7a8f7f5f7a89","c":"86a4788a6373051704006ad65a27896cd73cca7bc9f2d991086417f41e3ef6f41f23750e90dbea796e70bf079e6ed4512c6bdefee68e60ffba","m":"4816b23b5d8b117cb68391a1"},{"x":"ddd96dd63856b0d3886f434f6baf0e2b","c":"cd12e54f6f2951a52eff8695ebfd638fdfb23f6c1436c6a8c8dfa3d1f6fd8457b138f89bed6d2f0a03f48950cd41b729a0641c15bda9cec44bbd83","m":"6c45a0f8c439d647b1e954b6"},{"x":"66f14f2b215ce77dbb3e8ef7935f22d9","c":"d480b554478716495386c025dbb881b0fd4d3265931ea4404db72b0e1b05f627c3edd56c6fd46ae7a9354496342ccdae851bee5c7c3ac400be34242af280","m":"aec9174d780859e12c9d01d7"},{"x":"2c2fa639bc65c900e4ad9da042e340b1","c":"670eabd639fee6f7d58c68eb7cb22e441842d44f22c121bb0e59e4875007b839a232654ecc60afaee2feac2642495861622326451cb97b57e816f77e","m":"0085229c1cf8188180161714"},{"x":"5f2e563883e60aba4e3dfc40ccf24ac3","c":"44c756dc5d11ecd2666cc2730fe71c9530077bf49cbeca86e54931c7d137a4d554f651089b66ad2b23c72321ed250bc73f294b9279b263bc34c850e637174c8f","m":"34d1e57956f1a5deb8332faa"},{"x":"560a19833874d5985f33e0393bb80162","c":"f870f250eaaf695d015cb79c289654d620bf3daee7f9ad174154b72f604d15733d3d6d3f12f5f7c053abb8d592e8fa3e99e3db6f46ff81167c1a688c","m":"33de8dd171c88a8c5c652bd4"},{"x":"92996ac53421109634509f5045c5c484","c":"812ed7b8f8cda3d5bcb78a16ad304c797ad0c62816e955506e82cba45618538821c6c976cdd20723ee058d9e21e303946eef5906374009a03c66f515742f890ce7be7fc1","m":"a44f28aadadab080c9bfd7c5"},{"x":"857bbe29a05baca4725915d8d2a54748","c":"fe6f99a98da7f863318490c6e2fc9dbae32bfcf4475a2bf513d4cb945ffbf965af89d5c3e16b2f0a4ea5822d6c42386c3085867440920b6b1686b6a2763363c56e8ee2","m":"df913da4c6748e3b507edc2a"},{"x":"edf25e7eee633f5169ee23a0d0cb5aca","c":"f3279461b35a5bafe8df155af5df6aa85cde8e9dae7049e2055c0aa6d2d37f3d0d77adc537c1a7114c0544bae83e6383a13c1ee7fb31a47d07041f26","m":"e5ac8b3db6cf398a5d1b38da"},{"x":"6d49660b1cbbd80a897d71dee6fcc976","c":"626ae835aba93656521121bbf24e6284fd366896e9364f688121f8e4562c115690916b907c91d6f7113bf1e3ec150725ae9267103ebd6f06c31c16cbe2c59e08cafd9f69","m":"5ada98ae64a1beb089617564"},{"x":"e167cdac4482ef4ea774f7bbdb09b7b6","c":"811fe840ec613ca0652dc58657f502bd4cc41a8bdad5d1259ed338d7f37ff6cd4b783567aa0bbb573f393c0e0cb1d6581905f5a0224a84fc","m":"a9baa2767dae17e07781f840"},{"x":"e2caa35a5658c4ad938773445995caca","c":"433a7053e55642d99b030df0c679bfa8fd4dec0052083eee762b1eac8c7dace24c09bfb0a7895677a7ebdd260b7e3da3d6edf77f2ab407f4e5","m":"3d2600c473e1f02b31be7e81"},{"x":"314b33a1d0ab8459ea42338d4a665391","c":"7ffc0e467378495cd0e0c58a8837b8b2f8ba029562a1d7533f2ec738c4682b33730fad6daf6649f30f92b9a9ddd316315bcbf2f20bb27cd5b30f6db891a07119c164a9ddee","m":"4122e0ff86fa9ed053b25f01"},{"x":"07b9077865b592418b97e1f104f31a38","c":"f60c4bfd5d4ed601114713d6a3881161c62f7dbfb66512417b89ff816e408f5c10d67b3628374f42bd843ed2e9654beb67dbc318e1780eea9c6e","m":"fc659d238c606d082541f85b"},{"x":"49e90fe51750b99f0307da686cd4dbf5","c":"637a0023e18ce3bdf11326987e8364ce872c2c61ce0efc1ed277249e42522b6646173b1999e1a52353d3e3d62b22754cc12f889f939b5ef09f8c4108","m":"9ef0d7a514b2740d65d46417"},{"x":"bee6c4d1a7db5e38c02f798715a3c2e3","c":"94d4071cf12da15ef52b8daca1cc451a2e2f96c277af862d8e5f69ea5fc6cb5a91876fed1c45565a484f582c7dedaee63004b4e17c54c32a18822ac06d7347464026d282","m":"93801fb593c96dd567d1e18a"},{"x":"68716c3fdd8cbf00041fb0b7ad92bc7f","c":"76b2a5aadbae3631943576801c0cc112fa24594e6fa6f6254bfc4d79fd3ecaf68fa55abf189ce25346e41aa722b9447c432e569e421eaf78076b","m":"175d4a324c7c364f826efa1d"},{"x":"86e422fe5edb025d4657b0e7a934ebe0","c":"541cdd0985397b35323545dd82d74d80fcbd57885f339e78c0759bc522787e1a43bedb212a4819e748c9ad4f125150dcbb6d9b0b1b8f8bba8e6a4e61","m":"b62eb9917dbeb6238c62b9ab"},{"x":"0d48493d000edc717661a2e8d599448d","c":"98e302b368d82c903427fa1f806fad1bb3dc386464496b36dc969f19192d3ef3072bdb2608a047f202f9844ea9afb7b8ea6b19fc1fcd204d6fde3b456231","m":"f783468814707e6c25495014"},{"x":"d835eec627479e21aa6880205cf5c26d","c":"0816149dd049bceb53c0a79e47b8c4983c913820a00c2a3242eaa43ab5be91d1c4ea94f4ee4c97723b2e9d7951e6e88b259547acdbc5816d775462ae912560e6ba9975ab","m":"c8e37338962c7b6896887b23"},{"x":"4a07320dc3825e0c47349b7628f8f906","c":"0017f1cb37368eb2ffc24187aac80e6b9664d6a77c5d0a1f5abf9b8ed9a60ad51c486c980bbd5b34347f4b918164052c2de9e4f3de1583655b4d6786747d8c2745e9e64b2310fb","m":"8b24f3b228587cfa02a9f25d"},{"x":"f35b941082dba699859dbae205fa837b","c":"58904ae847d09a13d53f45c244bb0332ceb220ea81a02345347b22dded0ad287d80f2c35068cf3aaabe941852622a9d11358d4df001a2b88d26e139c77","m":"d361d037f4e80a692ab29c87"},{"x":"fe842c797c27a8f657eaf870378375db","c":"f2ec236a437d1f8cc2505edd77ffd9c1521b15d7223a04520c251c8333e6465111c455001504a2199277247c93121dd9bc62c5d8309f8651156f","m":"5ff5d31e631119d5bc84bd30"},{"x":"1ae1c38e62a8b8268a3b7d4ec78e3362","c":"f924db057bf76e777d5e7145324817ef4c707ebcc67ef7b9c7131be1b7bdcf7aaf7f4bb4e21970f699af84499391d59cde4acb51b6b66e8146be2a60f1af","m":"0877253874e3dfbc3bd9112d"},{"x":"e4f38ca4befbea8157efdd46f7b34ad7","c":"89a153a0177116bf5c96c876b46a2dd13391d23ef9ed1c8dc4878d3f15bd08de3e63d89bd55aa9f30ba35ed2bdc9dd2e2e5fbd3fee33c90f9089231ec25aebc12d9ec2fafdd8","m":"6e0fb3c6ab3ee6f56858770d"},{"x":"7a288e9f3ed6b5b1759a14017b4880bf","c":"10e3cdeea1f4518c4dfc158b5e8b05dcecd804bdbb716f702b31922a1a31f0de0e8dbeff1c6a9ace4e5f467cf1553fae652f5262b5c024322f58b7604f","m":"6f4531bb4e5620bcadb88afb"},{"x":"dd104be284adb1002ae50a9510327a45","c":"f520110b1ec29aa953541f92be157675e6ff6921e7ae54172db613955c67e1c280e7b92c7960f5c2a0e2c1668e4a7a0370ad073aa9c1dfbf1e09e39649","m":"8cd64c45488b586c06cb7696"},{"x":"afc22f6b003b7de3b9fdbdb98705e3ce","c":"0fea88b5c531fe5eb91e53cfc0374b7ca9de5f1f978cb583439d149375915c9f98a941a3dd661d0696a421ef3a9bebc969d960a747bad8c13d","m":"4a97589635eb0eb5c14be22b"},{"x":"6390cb242fe7bd76ce6bcba892c59f29","c":"867ca7fd8cbab8fc2861616a8369ad6cd6cdd72673263c1ed6b8461434885ad06cf5d0ce5aa583956e8e94798c3b0128d32aeddd02a7866a87","m":"9e5cb36b187a75c4a0a29e40"},{"x":"3242e90ea1d3481b616114986543903f","c":"f02d2bc961d98fb51a9d4ea173af1ecbdd3b1e8930dfd0be941f6421dba2610605527e7bc19971e12969ff3ae7a85eb6636f6fbb37cb899b0bafabd0e81dc54c9c83138677a4592e0894fe99f456","m":"b52f42a5666ecd19dcbbc966"}]</script>
+<script>
+{
+  const RECORDS = JSON.parse(document.getElementById("records").textContent);
+  const $ = id => document.getElementById(id);
+
+  function sha256(msg){
+    const K = [], H = [];
+    for (let p = 2, n = 0; n < 64; p++) {
+      let prime = true;
+      for (let f = 2; f * f <= p; f++) if (p % f === 0) { prime = false; break; }
+      if (!prime) continue;
+      if (n < 8) H[n] = (Math.pow(p, 1/2) % 1) * 4294967296 | 0;
+      K[n] = (Math.pow(p, 1/3) % 1) * 4294967296 | 0;
+      n++;
+    }
+    const len = msg.length, total = ((len + 9 + 63) >> 6) << 6, b = new Uint8Array(total);
+    b.set(msg); b[len] = 0x80;
+    const bits = len * 8;
+    b[total-4] = bits >>> 24 & 255; b[total-3] = bits >>> 16 & 255; b[total-2] = bits >>> 8 & 255; b[total-1] = bits & 255;
+    const w = new Array(64), r = (x, k) => (x >>> k) | (x << (32 - k));
+    for (let i = 0; i < total; i += 64) {
+      for (let t = 0; t < 16; t++) w[t] = (b[i+4*t] << 24) | (b[i+4*t+1] << 16) | (b[i+4*t+2] << 8) | b[i+4*t+3];
+      for (let t = 16; t < 64; t++) {
+        const s0 = r(w[t-15], 7) ^ r(w[t-15], 18) ^ (w[t-15] >>> 3);
+        const s1 = r(w[t-2], 17) ^ r(w[t-2], 19) ^ (w[t-2] >>> 10);
+        w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+      }
+      let [a, bb, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) | 0;
+        const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    const out = new Uint8Array(32);
+    for (let i = 0; i < 8; i++) { out[4*i] = H[i] >>> 24; out[4*i+1] = H[i] >>> 16 & 255; out[4*i+2] = H[i] >>> 8 & 255; out[4*i+3] = H[i] & 255; }
+    return out;
+  }
+  const enc = s => new TextEncoder().encode(s);
+  const hex = u => Array.from(u, x => x.toString(16).padStart(2, "0")).join("");
+  const unhex = s => new Uint8Array(s.match(/../g).map(x => parseInt(x, 16)));
+  const concat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+
+  function open(code){
+    const rec = RECORDS.find(x => x.x === hex(sha256(enc("idx|" + code))).slice(0, 32));
+    if (!rec) return null;
+    const c = unhex(rec.c), plain = new Uint8Array(c.length);
+    for (let n = 0, off = 0; off < c.length; n++, off += 32) {
+      const k = sha256(enc("key|" + code + "|" + n));
+      for (let j = 0; j < 32 && off + j < c.length; j++) plain[off+j] = c[off+j] ^ k[j];
+    }
+    if (hex(sha256(concat(enc("mac|" + code + "|"), plain))).slice(0, 24) !== rec.m) return null;
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const fmt = d => { const p = d.split("-"); return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0]; };
+  function show(state){
+    ["ok", "revoked", "bad", "empty"].forEach(s => $(s).hidden = s !== state);
+    $("m-ok").toggleAttribute("hidden", state !== "ok");
+    $("m-bad").toggleAttribute("hidden", !(state === "bad" || state === "revoked"));
+    $("m-wait").toggleAttribute("hidden", state !== "empty");
+  }
+  function check(raw){
+    const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    if (!code) { show("empty"); return; }
+    let rec = null;
+    try { rec = open(code); } catch (e) { rec = null; }
+    if (!rec) { show("bad"); return; }
+    if (rec.r) { $("rid").textContent = rec.i; show("revoked"); return; }
+    $("name").textContent = rec.n;
+    $("date").textContent = fmt(rec.d);
+    $("cid").textContent = rec.i;
+    if (rec.s) {
+      $("ok-pill").textContent = "Sample only"; $("ok-pill").className = "pill warn";
+      $("ok-lede").textContent = "This is a sample made to test the page. It is not a real certificate.";
+    }
+    show("ok");
+  }
+
+  try {
+    const g = document.getElementById("ros"); let d = "";
+    for (let s = 0; s < 22; s++) {
+      const ph = s * 2 * Math.PI / 22;
+      for (let i = 0; i <= 360; i++) {
+        const a = i * Math.PI / 180, rr = 92 * (1 - .11 + .11 * Math.sin(11 * a + ph));
+        d += (i ? "L" : "M") + (rr * Math.cos(a)).toFixed(2) + " " + (rr * Math.sin(a)).toFixed(2);
+      }
+      d += "Z";
+    }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); g.appendChild(p);
+  } catch (e) {}
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const id = $("in-id").value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^GZ/, "");
+    const code = $("in-code").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    check("GZ-" + id + "-" + code);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  const fromHash = () => check(decodeURIComponent(location.hash.slice(1)));
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+  if (!location.hash.slice(1)) $("manual").open = true;
+}
+</script>
+</body>
+</html>
