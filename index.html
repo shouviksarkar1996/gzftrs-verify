@@ -131,6 +131,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid
 {
   const RECORDS = JSON.parse(document.getElementById("records").textContent);
   const $ = id => document.getElementById(id);
+  const OK_LEDE = document.getElementById("ok-lede").textContent;
 
   function sha256(msg){
     const K = [], H = [];
@@ -202,6 +203,8 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid
     $("name").textContent = rec.n;
     $("date").textContent = fmt(rec.d);
     $("cid").textContent = rec.i;
+    $("ok-pill").textContent = "Verified authentic"; $("ok-pill").className = "pill ok";
+    $("ok-lede").textContent = OK_LEDE;
     if (rec.s) {
       $("ok-pill").textContent = "Sample only"; $("ok-pill").className = "pill warn";
       $("ok-lede").textContent = "This is a sample made to test the page. It is not a real certificate.";
